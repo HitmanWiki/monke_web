@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MONKE — 222 NFTs • Meme Token • World Cup 2026 on Solana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8; --navy: #e8e2d9; --royal: #ffffff;
+  --blue: #5b7b8a; --amber: #8b7355; --amber2: #a08a6e; --amber3: #6b5740;
+  --white: #2c2c2a; --offwh: #4a4a48; --gray: #6b6b68;
+  --green: #2e7d64; --red: #c1666b;
+  --bord: rgba(139,115,85,0.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* NAVBAR */
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(245,240,232,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--bord)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-ring {
+  width:40px;height:40px;border-radius:50%;border:2px solid var(--amber);
+  overflow:hidden;flex-shrink:0;background:white;
+}
+.nav-logo-ring img {
+  width:100%;height:100%;object-fit:cover;border-radius:50%;
+}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:2px;color:var(--white)}
+.nav-links{display:none;gap:2px}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--gray);padding:6px 14px;border-radius:100px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--amber);background:rgba(139,115,85,0.08)}
+.nav-cta{display:none}
+
+/* Hamburger */
+.hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:301}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* Mobile Menu */
+.mobile-menu{position:fixed;top:64px;left:0;right:0;bottom:0;z-index:299;background:rgba(245,240,232,0.98);backdrop-filter:blur(20px);display:flex;flex-direction:column;padding:24px;gap:4px;transform:translateX(100%);transition:transform .3s ease}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{font-size:16px;font-weight:500;color:var(--white);text-decoration:none;padding:14px 20px;border-radius:12px;transition:all .2s}
+.mobile-menu a:hover{background:rgba(139,115,85,0.08);color:var(--amber)}
+
+/* Desktop */
+@media(min-width:769px){
+  nav{padding:0 40px;height:72px}
+  .nav-logo-ring{width:44px;height:44px;font-size:22px}
+  .nav-logo-text{font-size:22px}
+  .nav-links{display:flex}
+  .nav-links a{font-size:13px;padding:8px 18px}
+  .nav-cta{display:inline-flex}
+  .hamburger{display:none}
+  .mobile-menu{display:none}
+}
+/* BUTTONS */
+.btn-gold{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:100px;background:var(--amber);border:none;color:white;font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,0.05);white-space:nowrap}
+.btn-gold:hover{transform:translateY(-2px);background:var(--amber2);box-shadow:0 6px 20px rgba(139,115,85,0.25)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:100px;background:transparent;border:1px solid var(--bord);color:var(--white);font-size:14px;font-weight:500;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:all .25s;white-space:nowrap}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+.btn-white{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:100px;background:var(--white);color:var(--bg);font-size:14px;font-weight:600;letter-spacing:1px;cursor:pointer;text-decoration:none;transition:all .25s;white-space:nowrap}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+
+/* MARQUEE */
+.marquee{background:var(--white);color:var(--bg);padding:10px 0;overflow:hidden;margin-top:72px;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.marquee-track{display:flex;animation:marqueeScroll 20s linear infinite;white-space:nowrap}
+.marquee span{padding:0 24px;display:flex;align-items:center;gap:8px}
+.marquee .dot{width:4px;height:4px;border-radius:50%;background:var(--bg);opacity:.4}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px 80px;background:linear-gradient(175deg,#f5f0e8 0%,#e8e2d9 50%,#ddd6cc 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(139,115,85,0.06) 0%,transparent 60%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:750px}
+.hero-emoji{font-size:80px;display:block;margin-bottom:8px;animation:heroFloat 4s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:100px;background:rgba(46,125,100,0.08);border:1px solid rgba(46,125,100,0.2);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:20px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,8vw,80px);font-weight:700;line-height:1.05;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 .accent{color:var(--amber);font-style:italic}
+.hero p{font-size:16px;color:var(--gray);line-height:1.7;max-width:520px;margin:0 auto 32px;padding:0 16px}
+.hero-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* SECTIONS */
+section{padding:60px 24px}
+section.light{background:white}
+.section-label{display:inline-block;padding:4px 12px;border-radius:100px;background:rgba(139,115,85,0.08);border:1px solid rgba(139,115,85,0.15);font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;margin-bottom:8px;text-align:center}
+.section-title em{font-style:normal;color:var(--amber)}
+.section-sub{color:var(--gray);font-size:14px;text-align:center;max-width:450px;margin:0 auto 40px;padding:0 16px}
+@media(min-width:769px){section{padding:80px 40px}.section-title{font-size:40px}.section-sub{font-size:15px;margin-bottom:56px}.hero-emoji{font-size:100px}.hero h1{margin-bottom:20px}.hero p{font-size:17px;margin-bottom:36px}.hero-buttons{gap:12px}}
+
+/* CARDS */
+.cards-3{display:grid;grid-template-columns:1fr;gap:16px;max-width:1100px;margin:0 auto}
+.card{background:white;border:1px solid var(--bord);border-radius:20px;padding:28px;transition:all .25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 12px 30px rgba(0,0,0,0.05)}
+.card-bar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--amber)}
+.card-icon{font-size:34px;margin:10px 0 14px}
+.card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--gray);font-size:13px;line-height:1.7}
+@media(min-width:769px){.cards-3{grid-template-columns:repeat(3,1fr);gap:20px}.card{padding:32px}.card-icon{font-size:38px}.card h3{font-size:20px}.card p{font-size:14px}}
+
+/* NFT GRID */
+.nft-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1100px;margin:0 auto}
+.nft-card{background:white;border:1px solid var(--bord);border-radius:14px;overflow:hidden;transition:all .25s;cursor:pointer}
+.nft-card:hover{transform:translateY(-6px);border-color:var(--amber);box-shadow:0 16px 40px rgba(0,0,0,0.08)}
+.nft-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.nft-placeholder{aspect-ratio:1;background:linear-gradient(135deg,#faf7f2,#f0ebe0);display:flex;align-items:center;justify-content:center;font-size:44px}
+.nft-info{padding:10px}
+.nft-info .name{font-weight:600;font-size:12px}
+.nft-info .id{font-size:9px;color:var(--amber);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
+@media(min-width:769px){.nft-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.nft-card{border-radius:16px}.nft-placeholder{font-size:52px}.nft-info{padding:12px}.nft-info .name{font-size:13px}.nft-info .id{font-size:10px}}
+
+/* TOKENOMICS - Mobile Fixed */
+.token-box{background:white;border:1px solid var(--bord);border-radius:20px;padding:28px 20px;text-align:center;max-width:600px;margin:0 auto}
+.token-box .big-icon{font-size:48px;margin-bottom:12px}
+.token-box h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--amber);margin-bottom:4px}
+.token-box .contract{font-family:monospace;font-size:10px;color:var(--gray);word-break:break-all;background:rgba(0,0,0,0.02);padding:10px;border-radius:10px;margin:12px 0}
+.token-features{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:20px 0}
+.token-feat{text-align:center;padding:14px 8px;background:rgba(0,0,0,0.02);border-radius:12px}
+.token-feat .feat-icon{font-size:22px;margin-bottom:2px}
+.token-feat .feat-title{font-weight:600;font-size:12px}
+.token-feat .feat-sub{font-size:9px;color:var(--gray);margin-top:2px}
+.token-buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+@media(min-width:769px){.token-box{padding:40px}.token-box .big-icon{font-size:60px}.token-box h3{font-size:28px}.token-box .contract{font-size:11px;padding:12px;margin:16px 0}.token-features{grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.token-feat{padding:16px 10px}.token-feat .feat-icon{font-size:24px}.token-feat .feat-title{font-size:13px}.token-feat .feat-sub{font-size:10px}.token-buttons{gap:10px}}
+
+/* DEX - Mobile Fixed */
+.dex-container{max-width:1100px;margin:0 auto}
+.dex-layout{display:flex;flex-direction:column;gap:14px}
+.dex-chart{background:white;border:1px solid var(--bord);border-radius:16px;overflow:hidden;min-height:350px}
+.dex-chart iframe{width:100%;height:350px;border:none;display:block}
+.dex-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.dex-stat-card{background:white;border:1px solid var(--bord);border-radius:14px;padding:14px 16px;transition:all .2s}
+.dex-stat-card:hover{border-color:var(--amber)}
+.dex-stat-label{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--gray);margin-bottom:4px}
+.dex-stat-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--amber)}
+.dex-stat-sub{font-size:11px;margin-top:2px}
+.dex-full-link{display:flex;justify-content:center;margin-top:8px}
+@media(min-width:769px){.dex-layout{display:grid;grid-template-columns:1fr 300px;gap:16px}.dex-chart{min-height:450px}.dex-chart iframe{height:450px}.dex-stats{grid-template-columns:1fr;gap:10px}.dex-stat-card{padding:16px 18px}.dex-stat-val{font-size:24px}.dex-full-link{margin-top:12px}}
+
+/* BUY STEPS - Mobile Fixed */
+.buy-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:0 auto}
+.buy-step{text-align:center;padding:24px 14px;background:white;border:1px solid var(--bord);border-radius:18px;transition:all .3s;position:relative;margin-top:12px}
+.buy-step:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 12px 30px rgba(0,0,0,0.05)}
+.buy-step .step-num{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--amber);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.buy-step .step-icon{font-size:32px;margin:8px 0}
+.buy-step h4{font-size:13px;margin-bottom:4px;font-weight:600}
+.buy-step p{font-size:11px;color:var(--gray);line-height:1.5}
+.buy-step .step-link{display:inline-block;margin-top:8px;color:var(--amber);font-size:11px;font-weight:600;text-decoration:none}
+.buy-cta{text-align:center;margin-top:28px}
+@media(min-width:769px){.buy-steps{grid-template-columns:repeat(4,1fr);gap:18px}.buy-step{padding:32px 18px;margin-top:0}.buy-step .step-num{width:30px;height:30px;font-size:13px;top:-15px}.buy-step .step-icon{font-size:36px;margin:10px 0}.buy-step h4{font-size:14px}.buy-step p{font-size:12px}.buy-step .step-link{font-size:12px;margin-top:10px}}
+
+/* REWARDS */
+.rewards-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:1000px;margin:0 auto}
+.reward-card{background:white;border:1px solid var(--bord);border-radius:20px;padding:28px;text-align:center;transition:all .25s}
+.reward-card:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 12px 30px rgba(0,0,0,0.05)}
+.reward-card .icon{font-size:40px;margin-bottom:12px}
+.reward-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:6px}
+.reward-card p{color:var(--gray);font-size:12px;line-height:1.6}
+.reward-card .big-num{font-family:'Playfair Display',serif;font-size:30px;color:var(--amber);font-weight:700;margin:8px 0}
+@media(min-width:769px){.rewards-grid{grid-template-columns:repeat(3,1fr);gap:20px}.reward-card{padding:36px}.reward-card .icon{font-size:44px}.reward-card h3{font-size:20px}.reward-card p{font-size:13px}.reward-card .big-num{font-size:36px;margin:10px 0}}
+
+/* COMMUNITY */
+.community-section{text-align:center;padding:80px 24px;background:radial-gradient(ellipse at 50% 50%,rgba(139,115,85,0.04) 0%,transparent 70%)}
+.community-section h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;margin-bottom:8px}
+.community-section p{color:var(--gray);margin-bottom:24px;font-size:15px}
+@media(min-width:769px){.community-section{padding:100px 40px}.community-section h2{font-size:42px}.community-section p{font-size:16px;margin-bottom:32px}}
+
+/* FOOTER */
+footer{background:white;border-top:1px solid var(--bord);padding:32px 24px;text-align:center}
+footer p{color:var(--gray);font-size:11px}
+footer a{color:var(--amber);text-decoration:none;margin:0 8px;font-size:11px}
+@media(min-width:769px){footer{padding:40px}footer p{font-size:12px}footer a{font-size:12px;margin:0 12px}}
+/* NFT CAROUSEL */
+.nft-carousel {
+  overflow: hidden;
+  padding: 20px 0;
+  max-width: 100%;
+}
+.nft-carousel-track {
+  display: flex;
+  gap: 14px;
+  animation: nftScroll 35s linear infinite;
+  width: max-content;
+}
+.nft-carousel-track:hover {
+  animation-play-state: paused;
+}
+@keyframes nftScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.nft-carousel .nft-card {
+  flex-shrink: 0;
+  width: 180px;
+}
+@media(min-width:769px){
+  .nft-carousel .nft-card { width: 200px; }
+}
+/* CA Box with Copy */
+.ca-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  padding: 6px;
+  margin: 16px 0;
+}
+.ca-text {
+  flex: 1;
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--gray);
+  word-break: break-all;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ca-copy-btn {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: var(--amber);
+  border: none;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.ca-copy-btn:hover {
+  background: var(--amber2);
+}
+.ca-copy-btn.copied {
+  background: var(--green);
+}
+@media(min-width:769px){
+  .ca-text { font-size: 11px; }
+  .ca-copy-btn { font-size: 13px; padding: 10px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo"><div class="nav-logo-ring"><img src="world.jfif" alt="MONKE" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.innerHTML='🐒'"></div><span class="nav-logo-text">MONKE</span></a>
+  
+  <!-- Desktop Links -->
+  <div class="nav-links" id="navLinks">
+    <a href="#story">Story</a><a href="#ecosystem">Ecosystem</a><a href="#nft">NFT</a><a href="#token">Token</a><a href="#buy">Buy</a>
+  </div>
+  
+  <!-- Desktop CTA -->
+  <a href="https://monke-bet.vercel.app" target="_blank" class="btn-gold nav-cta">⚽ Bet DApp</a>
+  
+  <!-- Hamburger -->
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#story" onclick="toggleMenu()">Story</a>
+  <a href="#ecosystem" onclick="toggleMenu()">Ecosystem</a>
+  <a href="#nft" onclick="toggleMenu()">NFT</a>
+  <a href="#token" onclick="toggleMenu()">Token</a>
+  <a href="#buy" onclick="toggleMenu()">Buy</a>
+  <a href="https://monke-bet.vercel.app" target="_blank" class="btn-gold" style="width:100%;justify-content:center;margin-top:12px">⚽ Bet DApp</a>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee"><div class="marquee-track"><span>🐒<span class="dot"></span>222 Supply<span class="dot"></span>7 Traits<span class="dot"></span>4 Uniques<span class="dot"></span>Hold & Earn<span class="dot"></span>Solana</span><span>🐒<span class="dot"></span>222 Supply<span class="dot"></span>7 Traits<span class="dot"></span>4 Uniques<span class="dot"></span>Hold & Earn<span class="dot"></span>Solana</span></div></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-emoji"><img src="world.jfif" alt="MONKE" style="width:120px;height:120px;border-radius:50%;border:3px solid var(--amber);object-fit:cover;animation:heroFloat 4s ease-in-out infinite" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=font-size:100px>🐒</span>'"></div>
+    <div class="hero-badge"><span class="hero-dot"></span>LIVE ON SOLANA</div>
+    <h1><span class="accent">In the jungle,</span><br>MONKE knows best.</h1>
+    <p>222 MONKEs emerged from the Solana jungle with a vision: <strong>World Cup 2026 needed a prediction market.</strong> So they built one. A meme. A token. A protocol. <strong>One ecosystem. Infinite possibilities.</strong></p>
+    <div class="hero-buttons">
+      <a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="btn-gold">🪙 Buy $MONKE</a>
+      <a href="https://launchmynft.io/sol/22704" target="_blank" class="btn-white">🖼️ Mint NFT</a>
+      <a href="https://monke-bet.vercel.app" target="_blank" class="btn-ghost">⚽ Bet DApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">The Origin</span></div>
+  <div class="section-title">Every <em>MONKE</em> Has a Story</div>
+  <p class="section-sub">222 unique MONKEs. One shared vision. The jungle is watching.</p>
+  <div class="cards-3">
+    <div class="card"><div class="card-bar"></div><div class="card-icon">🌴</div><h3>The Gathering</h3><p>222 MONKEs emerged from the Solana jungle. Each one unique. Seven trait categories. Four legendary 1-of-1s. This is membership to the protocol.</p></div>
+    <div class="card"><div class="card-bar"></div><div class="card-icon">⚽</div><h3>The Vision</h3><p>World Cup 2026. 104 matches. 48 nations. The MONKEs built a prediction market on Solana. Fast, fair, and 97% of every pool goes to winners.</p></div>
+    <div class="card"><div class="card-bar"></div><div class="card-icon">💰</div><h3>The Reward</h3><p>Hold MONKE NFT + token = earn 3% of every betting pool. Forever. No staking. No lockups. Just hold. The MONKE way.</p></div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem" class="light">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">The Ecosystem</span></div>
+  <div class="section-title">Three <em>Pillars</em></div>
+  <p class="section-sub">NFT · Token · Prediction DApp — one unified ecosystem on Solana.</p>
+  <div class="cards-3">
+    <div class="card"><div class="card-bar"></div><div class="card-icon">🖼️</div><h3>222 MONKE NFTs</h3><p>LaunchMyNFT collection. 7 trait categories. 4 hand-crafted 1-of-1 uniques. Each NFT earns protocol fees when held with MONKE token. <a href="https://launchmynft.io/sol/22704" style="color:var(--amber);font-weight:600">Mint now →</a></p></div>
+    <div class="card"><div class="card-bar"></div><div class="card-icon"><img src="./world.jfif" alt="MONKE" style="width:40px;height:40px;border-radius:50%;border:2px solid var(--amber);object-fit:cover" onerror="this.style.display='none';this.parentElement.innerHTML='🪙'"></div><h3>MONKE Token</h3><p>Token-2022 standard on Solana. Trade on Jupiter. Use for predictions. Hold with NFT to earn fees. <a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" style="color:var(--amber);font-weight:600">Buy now →</a></p></div>
+    <div class="card"><div class="card-bar"></div><div class="card-icon">⚽</div><h3>Prediction DApp</h3><p>Bet MONKE on 104 World Cup matches. Parimutuel pools. AI-powered analysis. Automatic payouts every 5 minutes. <a href="https://monke-bet.vercel.app" style="color:var(--amber);font-weight:600">Launch DApp →</a></p></div>
+  </div>
+</section>
+
+<!-- NFT SECTION -->
+<!-- NFT SECTION -->
+<section id="nft">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">The Collection</span></div>
+  <div class="section-title">222 <em>MONKE</em> NFTs</div>
+  <p class="section-sub">Seven trait categories. Four legendary 1-of-1s. Now minting on LaunchMyNFT.</p>
+  <div style="text-align:center;margin-bottom:24px"><a href="https://launchmynft.io/mint/monkes-summer" target="_blank" class="btn-gold">🎨 Mint on LaunchMyNFT →</a></div>
+  
+  <!-- NFT Carousel -->
+  <div class="nft-carousel">
+    <div class="nft-carousel-track" id="nftTrack">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section id="token" class="light">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">Token</span></div>
+  <div class="section-title">The <em>MONKE</em> Token</div>
+  <p class="section-sub">Fair launched on Pump.fun. LP burnt. Zero taxes. Supply locked.</p>
+  
+  <div style="max-width:600px;margin:0 auto">
+    <div class="token-box">
+      <div class="big-icon"><img src="world.jfif" alt="MONKE" style="width:80px;height:80px;border-radius:50%;border:2px solid var(--amber);object-fit:cover" onerror="this.style.display='none';this.parentElement.innerHTML='<span style=font-size:60px>🪙</span>'"></div>
+      <h3>$MONKE</h3>
+      <p style="color:var(--gray);font-size:13px">Token-2022 • Solana Mainnet</p>
+      
+      <!-- Contract Address with Copy Button -->
+      <div class="ca-box">
+        <code class="ca-text" id="caText">BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump</code>
+        <button class="ca-copy-btn" onclick="copyCA()" id="caCopyBtn">
+          📋 Copy
+        </button>
+      </div>
+      
+      <!-- Token Features -->
+      <div class="token-features">
+        <div class="token-feat">
+          <div class="feat-icon">🔥</div>
+          <div class="feat-title">LP Burnt</div>
+          <div class="feat-sub">Permanently locked</div>
+        </div>
+        <div class="token-feat">
+          <div class="feat-icon">🚀</div>
+          <div class="feat-title">Pump.fun</div>
+          <div class="feat-sub">Fair launch</div>
+        </div>
+        <div class="token-feat">
+          <div class="feat-icon">🔒</div>
+          <div class="feat-title">1B Supply</div>
+          <div class="feat-sub">Fixed forever</div>
+        </div>
+        <div class="token-feat">
+          <div class="feat-icon">✅</div>
+          <div class="feat-title">0% Tax</div>
+          <div class="feat-sub">No buy/sell fees</div>
+        </div>
+      </div>
+      
+      <div class="token-buttons">
+        <a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="btn-gold">🪙 Buy on Jupiter</a>
+        <a href="https://dexscreener.com/solana/BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="btn-ghost">📊 View Chart</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEXSCREENER -->
+<section style="background:white">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">Live Chart</span></div>
+  <div class="section-title"><em>MONKE</em> Token</div>
+  <p class="section-sub">Real-time price, volume, and trades from DexScreener.</p>
+  <div class="dex-container">
+    <div class="dex-layout">
+      <div class="dex-chart">
+        <iframe id="dexFrame" src="https://dexscreener.com/solana/BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump?embed=1&theme=light&trades=1&info=1"></iframe>
+      </div>
+      <div class="dex-stats">
+        <div class="dex-stat-card"><div class="dex-stat-label">💰 Live Price</div><div id="dexPrice" class="dex-stat-val">---</div><div id="dexChange" class="dex-stat-sub">Loading...</div></div>
+        <div class="dex-stat-card"><div class="dex-stat-label">📊 24h Volume</div><div id="dexVolume" class="dex-stat-val" style="color:var(--white)">---</div></div>
+        <div class="dex-stat-card"><div class="dex-stat-label">💧 Liquidity</div><div id="dexLiq" class="dex-stat-val" style="color:var(--white)">---</div></div>
+        <div class="dex-stat-card"><div class="dex-stat-label">🏦 Market Cap</div><div id="dexMC" class="dex-stat-val" style="color:var(--white)">---</div></div>
+        <a href="https://dexscreener.com/solana/BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="btn-gold" style="width:100%;justify-content:center;text-align:center">📊 Full Chart →</a>
+        <div id="dexUpdate" style="text-align:center;font-size:9px;color:var(--gray)">Updates every 30s</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="light">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">Hold & Earn</span></div>
+  <div class="section-title">Passive <em>Rewards</em></div>
+  <p class="section-sub">MONKE NFT holders earn real revenue from the prediction protocol. No staking required.</p>
+  <div class="rewards-grid">
+    <div class="reward-card"><div class="icon">💎</div><h3>Protocol Fees</h3><p>3% of every betting pool distributed to NFT holders automatically</p><div class="big-num">3%</div><p style="font-size:11px;color:var(--gray)">Distributed on-chain</p></div>
+    <div class="reward-card"><div class="icon">🏆</div><h3>222 Hard Cap</h3><p>Supply permanently fixed at 222 — no dilution, no season two</p><div class="big-num">222</div><p style="font-size:11px;color:var(--gray)">Smaller supply = bigger share</p></div>
+    <div class="reward-card"><div class="icon">⚡</div><h3>Auto-Distribution</h3><p>No staking portals. No lockup periods. Just hold NFT + token</p><div class="big-num">∞</div><p style="font-size:11px;color:var(--gray)">Earn forever, automatically</p></div>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section id="buy">
+  <div style="text-align:center;margin-bottom:12px"><span class="section-label">Get Started</span></div>
+  <div class="section-title">How to <em>Buy</em> MONKE</div>
+  <p class="section-sub">Two minutes. Four steps. Join the jungle.</p>
+  <div class="buy-steps">
+    <div class="buy-step"><div class="step-num">1</div><div class="step-icon">👛</div><h4>Create Wallet</h4><p>Download <strong>Phantom</strong> for Solana.</p><a href="https://phantom.app" target="_blank" class="step-link">Download →</a></div>
+    <div class="buy-step"><div class="step-num">2</div><div class="step-icon">💵</div><h4>Fund with SOL</h4><p>Buy SOL from <strong>Coinbase or Binance</strong>.</p><a href="https://coinbase.com" target="_blank" class="step-link">Buy SOL →</a></div>
+    <div class="buy-step"><div class="step-num">3</div><div class="step-icon">🔄</div><h4>Swap for MONKE</h4><p>Trade SOL for MONKE on <strong>Jupiter</strong>.</p><a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="step-link">Swap Now →</a></div>
+    <div class="buy-step"><div class="step-num">4</div><div class="step-icon">💰</div><h4>Hold & Earn</h4><p>Hold MONKE + <strong>NFT</strong> to earn fees.</p><a href="https://launchmynft.io/sol/22704" target="_blank" class="step-link">Mint NFT →</a></div>
+  </div>
+  <div class="buy-cta">
+    <a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="btn-gold" style="font-size:15px;padding:16px 36px">🪙 Buy $MONKE on Jupiter →</a>
+    <p style="text-align:center;margin-top:14px;font-size:11px;color:var(--gray);word-break:break-all">BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump</p>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community-section">
+  <h2>Join the <em style="color:var(--amber);font-style:normal">MONKE</em> Troop</h2>
+  <p>222 MONKEs. One ecosystem. Infinite possibilities.</p>
+  <div class="hero-buttons">
+    <a href="https://twitter.com/Solana_Monk3" target="_blank" class="btn-ghost">𝕏 Follow on X</a>
+    <a href="https://t.me/monke_sol" target="_blank" class="btn-ghost">📱 Telegram</a>
+    <a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump" target="_blank" class="btn-gold">🪙 Buy MONKE</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 MONKE. 222 NFTs · Meme Token · Prediction DApp · Built on Solana.</p>
+  <p style="margin-top:6px">
+    <a href="https://twitter.com/Solana_Monk3">X</a> ·
+    <a href="https://t.me/monke_sol">Telegram</a> ·
+    <a href="https://monke-bet.vercel.app">DApp</a> ·
+    <a href="https://launchmynft.io/sol/22704">NFT</a> ·
+    <a href="https://jup.ag/swap/SOL-BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump">Buy</a>
+  </p>
+</footer>
+
+<script>
+
+
+// NFT Carousel with Real Images
+(function(){
+  var track = document.getElementById('nftTrack');
+  
+  // Real NFT images from LaunchMyNFT
+  var images = [
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/332',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/324',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/293',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/305',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/303',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/326',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/313',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/317',
+    'https://gateway.pinit.io/cdn-cgi/image/format=auto,width=450,fit=scale-down/https://we-assets.pinit.io/BVDFrfQuMNryJ8fs1QbrXKsKPDnENNRJUiPAdbTcXcWF/9a45ba39-3a8e-46eb-8c3b-d4f1d554e02b/318'
+  ];
+  
+  var cards = '';
+  
+  // Create cards - duplicate for seamless loop
+  for(var r = 0; r < 2; r++){
+    for(var i = 0; i < images.length; i++){
+      cards += '<a href="https://launchmynft.io/mint/monkes-summer" target="_blank" class="nft-card" style="text-decoration:none">';
+      cards += '<img src="' + images[i] + '" alt="MONKE NFT" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=nft-placeholder style=background:linear-gradient(135deg,#faf7f2,#f0ebe0)><span style=font-size:52px>🐒</span></div><div class=nft-info><div class=name>MONKE NFT</div><div class=id>LaunchMyNFT</div></div>\'">';
+      cards += '<div class="nft-info">';
+      cards += '<div class="name">MONKE #' + String(i + 1).padStart(3, '0') + '</div>';
+      cards += '<div class="id">LaunchMyNFT</div>';
+      cards += '</div>';
+      cards += '</a>';
+    }
+  }
+  
+  track.innerHTML = cards;
+})();
+
+
+// Copy CA to clipboard
+function copyCA(){
+  var text = document.getElementById('caText').textContent;
+  var btn = document.getElementById('caCopyBtn');
+  
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function(){
+      btn.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(function(){
+    // Fallback for older browsers
+    var input = document.createElement('textarea');
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+    btn.textContent = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(function(){
+      btn.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Hamburger menu toggle
+function toggleMenu(){
+  document.querySelector('.hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Fetch live DexScreener data
+async function fetchDex(){
+  try{
+    const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/BZP9h9kBEnrBV1N6kmqTbfrJx262Qzre2Mg1NrBHpump');
+    const d=await r.json();
+    if(d.pairs&&d.pairs[0]){
+      const p=d.pairs[0];
+      const price=parseFloat(p.priceUsd||0);
+      document.getElementById('dexPrice').textContent='$'+(price<0.01?price.toFixed(8):price.toFixed(4));
+      const ch=p.priceChange?.h24||0;
+      const ce=document.getElementById('dexChange');
+      ce.textContent=(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(2)+'% (24h)';
+      ce.style.color=ch>=0?'var(--green)':'var(--red)';
+      const v=p.volume?.h24||0;
+      document.getElementById('dexVolume').textContent=v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+v.toLocaleString();
+      const l=p.liquidity?.usd||0;
+      document.getElementById('dexLiq').textContent=l>=1e6?'$'+(l/1e6).toFixed(2)+'M':l>=1e3?'$'+(l/1e3).toFixed(1)+'K':'$'+l.toLocaleString();
+      const m=p.marketCap||0;
+      document.getElementById('dexMC').textContent=m>=1e6?'$'+(m/1e6).toFixed(2)+'M':'$'+m.toLocaleString();
+      document.getElementById('dexUpdate').textContent='Updated '+new Date().toLocaleTimeString()+' • Auto-refreshes every 30s';
+    }
+  }catch(e){console.log('Dex fetch:',e.message)}
+}
+fetchDex();
+setInterval(fetchDex,30000);
+</script>
+</body>
+</html>
